@@ -1,12 +1,11 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 
-	"url-shortener/internal/api"
-	"url-shortener/internal/storage"
+	"github.com/Mellowlink/url-shortener/internal/api"
+	"github.com/Mellowlink/url-shortener/internal/storage"
 
 	"github.com/gorilla/mux"
 )
@@ -22,10 +21,10 @@ func main() {
 
 	// set up routes
 	r := mux.NewRouter()
-	r.HandleFunc("/api/v1/url", h.CreateURL).Methods("POST")
+	r.HandleFunc("/v1/url", h.CreateURL).Methods("POST")
 	r.HandleFunc("/{shortID}", h.RedirectURL).Methods("GET")
 
 	port := "8080" // TODO: make this configurable
 	log.Printf("Starting server on %s", port)
-	log.Fatal(http.ListenAndServe(port, r))
+	log.Fatal(http.ListenAndServe(":" + port, r))
 }

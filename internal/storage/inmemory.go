@@ -3,7 +3,7 @@ package storage
 import (
 	"errors"
 	"sync"
-	"url-shortener/internal/models"
+	"github.com/Mellowlink/url-shortener/internal/models"
 )
 
 type InMemoryStore struct {

@@ -1,13 +1,15 @@
-pachage api
+package api
 
 import (
-	"net/http"
 	"fmt"
-	"url-shortener/internal/models"
+	"net/http"
+	"time"
+
+	"github.com/Mellowlink/url-shortener/internal/models"
 )
 
 type Handler struct {
-	Storage models.storage
+	Storage models.Storage
 	// TODO: add other dependencies here, logger, rate limiter, etc.
 }
 
