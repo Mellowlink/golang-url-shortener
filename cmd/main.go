@@ -1,15 +1,31 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"net/http"
+
+	"url-shortener/internal/api"
+	"url-shortener/internal/storage"
+
+	"github.com/gorilla/mux"
+)
 
 func main() {
-    // This is where you would initialize your dependencies,
-    // like the database (storage), the URL generator (service),
-    // and the HTTP server (api/handler).
-    
-    fmt.Println("Starting the URL Shortener application...")
-    
-    // For a real application, you would typically call a function 
-    // here to start your HTTP server, like:
-    // api.StartServer() 
+    // in-memory mock storage for testing
+	mockStorage := storage.NewInMemoryStore()
+
+	// create handler with mock storage
+	h := &api.Handler{
+		Storage: mockStorage,
+	}
+
+	// set up routes
+	r := mux.NewRouter()
+	r.HandleFunc("/api/v1/url", h.CreateURL).Methods("POST")
+	r.HandleFunc("/{shortID}", h.RedirectURL).Methods("GET")
+
+	port := "8080" // TODO: make this configurable
+	log.Printf("Starting server on %s", port)
+	log.Fatal(http.ListenAndServe(port, r))
 }
