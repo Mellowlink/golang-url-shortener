@@ -6,11 +6,14 @@ import (
 	"time"
 
 	"github.com/Mellowlink/url-shortener/internal/models"
+	"github.com/Mellowlink/url-shortener/internal/service"
+
+	"github.com/gorilla/mux"
 )
 
 type Handler struct {
 	Storage models.Storage
-	// TODO: add other dependencies here, logger, rate limiter, etc.
+	IDGenerator *service.IDGenerator
 }
 
 // POST: /api/v1/url
@@ -19,8 +22,8 @@ type Handler struct {
 func (h *Handler) CreateURL(w http.ResponseWriter, r *http.Request){
 	// Temporary: simulate successful creation, real case would have us decoding the request body here
 
-	shortID := "testID123"
-	longURL := "https://www.example.com"
+	shortID := h.IDGenerator.GenerateNextID()
+	longURL := "https://www.example.com/long-test-url-and-other-interesting-things"
 
 	u := models.URLMap{
 		ShortID: shortID,
@@ -39,9 +42,14 @@ func (h *Handler) CreateURL(w http.ResponseWriter, r *http.Request){
 }
 
 func (h *Handler) RedirectURL(w http.ResponseWriter, r *http.Request){
-	// in a real case, we grab the short ID from the mux.Vars
-	// here, simulate successful retrieval
-	shortID := "testID123"
+	
+	vars := mux.Vars(r)
+	shortID := vars["shortID"]
+
+	if shortID == "" {
+		http.Error(w, "Missing short ID in URL", http.StatusBadRequest)
+		return
+	}
 
 	u, err := h.Storage.Load(shortID)
 	if err != nil {

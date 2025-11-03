@@ -6,6 +6,7 @@ import (
 
 	"github.com/Mellowlink/url-shortener/internal/api"
 	"github.com/Mellowlink/url-shortener/internal/storage"
+	"github.com/Mellowlink/url-shortener/internal/service"
 
 	"github.com/gorilla/mux"
 )
@@ -13,10 +14,12 @@ import (
 func main() {
     // in-memory mock storage for testing
 	mockStorage := storage.NewInMemoryStore()
+	idGenerator := service.NewIDGenerator(1000)
 
 	// create handler with mock storage
 	h := &api.Handler{
 		Storage: mockStorage,
+		IDGenerator: idGenerator,
 	}
 
 	// set up routes
