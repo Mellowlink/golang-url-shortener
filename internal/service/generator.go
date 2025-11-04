@@ -25,7 +25,6 @@ func NewIDGenerator(startID int64) *IDGenerator {
 func (g *IDGenerator) GenerateNextID() string {
 	g.requestChan <- struct{}{} // send empty signal to request channel
 
-
 	newID := <-g.responseChan // wait for processing to finish and receive new ID
 
 	// In a real case, I'd use Base62 encoding here
