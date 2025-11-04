@@ -39,7 +39,7 @@ func TestIDGenerator_Concurrency(t *testing.T){
 				t.Errorf("Generated an empty ID string")
 			}
 			mu.Unlock()
-			}()
+		}()
 	}
 
 	wg.Wait()
